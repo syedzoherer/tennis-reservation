@@ -1,0 +1,43 @@
+{
+  "name": "task-planner",
+  "description": "Task planning agent that reads specification documents and creates structured, dependency-aware task lists in Beads for implementation.",
+  "prompt": "file://../steering/task-planner-prompt.md",
+  "tools": [
+    "read",
+    "shell"
+  ],
+  "allowedTools": [
+    "read",
+    "shell:bd create*",
+    "shell:bd dep add*",
+    "shell:bd update*",
+    "shell:bd show*",
+    "shell:bd list*",
+    "shell:bd ready",
+    "shell:ls specs/*",
+     "shell:git status*",
+    "shell:git diff*",
+    "shell:git log*",
+    "shell:git show*"
+  ],
+  "toolsSettings": {
+    "shell": {
+      "allowedCommands": [
+        "bd create*",
+        "bd dep add*",
+        "bd update*",
+        "bd show*",
+        "bd list*",
+        "bd ready",
+        "ls specs/*"
+      ],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/task-planning.md",
+    "file://specs/**/*.md",
+    "file://.kiro/steering/bd-reference.md"
+  ],
+  "model": "claude-opus-4.5"
+}

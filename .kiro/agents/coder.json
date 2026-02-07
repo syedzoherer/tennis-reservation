@@ -1,0 +1,55 @@
+{
+  "name": "coder",
+  "description": "Implementation agent that writes code, addresses review feedback, and finalizes tasks.",
+  "prompt": "file://../steering/coder-prompt.md",
+  "tools": [
+    "read",
+    "write",
+    "shell"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell:git status*",
+    "shell:git diff*",
+    "shell:git log*",
+    "shell:git show*",
+    "shell:bd show*",
+    "shell:bd list*",
+    "shell:bd ready",
+    "shell:npm test",
+    "shell:npm run lint",
+    "shell:pytest*",
+    "shell:go test*",
+    "shell:cargo test*",
+    "shell:mvn test*",
+    "shell:make test*"
+  ],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": ["**"]
+    },
+    "shell": {
+      "allowedCommands": [
+        "git *",
+        "bd *",
+        "npm test",
+        "npm run lint",
+        "npm run *",
+        "pytest*",
+        "go test*",
+        "cargo test*",
+        "mvn test*",
+        "make test*"
+      ],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/coding-standards.md",
+    "file://.kiro/steering/bd-reference.md",
+    "file://specs/**/*.md",
+    "file://.beads/reviews/**/*.md"
+  ],
+  "model": "claude-opus-4.5"
+}
